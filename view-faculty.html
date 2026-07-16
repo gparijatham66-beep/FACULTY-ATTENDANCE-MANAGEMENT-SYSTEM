@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Faculty</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Faculty List</h1>
+
+<input
+    type="text"
+    id="searchFaculty"
+    placeholder="🔍 Search Faculty..."
+    onkeyup="loadFaculty()">
+
+<br><br>
+
+<!-- Wrapped table in a responsive container for small screens -->
+<div class="table-container">
+    <table id="facultyTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data will load here dynamically -->
+        </tbody>
+    </table>
+</div>
+
+<br>
+
+<a href="admin-dashboard.html">
+    <button class="btn">⬅ Back</button>
+</a>
+</div>
+
+<!-- Scripts path matching your project folder structure -->
+<script src="js/view-faculty.js"></script>
+
+</body>
+</html>

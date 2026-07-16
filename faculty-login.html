@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-container { max-width: 400px; margin: 100px auto; padding: 30px; background: #fff; border-radius: 8px; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); text-align: center; }
+        .login-container input { width: 100%; padding: 10px; margin: 15px 0; box-sizing: border-box; }
+        .login-container button { width: 100%; padding: 12px; background-color: #0056b3; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Faculty Portal Login</h2>
+        <p>Please enter your Username and Password</p>
+        
+        <input type="text" id="loginUsername" placeholder="Enter Username">
+        <input type="password" id="loginPassword" placeholder="Enter Password">
+        
+        <button onclick="handleLogin()">Login</button>
+    </div>
+
+    <script>
+        function handleLogin() {
+            let enteredUser = document.getElementById("loginUsername").value.trim();
+            let enteredPass = document.getElementById("loginPassword").value;
+
+            if (!enteredUser || !enteredPass) {
+                alert("Please enter both your username and password.");
+                return;
+            }
+
+            // Load registered list
+            let facultyList = JSON.parse(localStorage.getItem("facultyList")) || [];
+
+            // Match username (case-insensitive)
+            let matchedFaculty = facultyList.find(function(faculty) {
+                return faculty.username.toLowerCase() === enteredUser.toLowerCase();
+            });
+
+            if (matchedFaculty) {
+                // Verify password
+                if (matchedFaculty.password === enteredPass) {
+                    // Save session details
+                    localStorage.setItem("loggedInFaculty", matchedFaculty.facultyName);
+                    localStorage.setItem("loggedInFacultyDept", matchedFaculty.department);
+                    
+                    window.location.href = "faculty-dashboard.html";
+                } else {
+                    alert("Incorrect password. Please try again.");
+                }
+            } else {
+                alert("Username not found in the database.");
+            }
+        }
+    </script>
+</body>
+</html>

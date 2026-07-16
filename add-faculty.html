@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Faculty</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Add Faculty</h1>
+
+<input type="text" id="facultyName" placeholder="Faculty Name">
+
+<select id="department">
+    <option value="">Select Department</option>
+    <option>Anatomy</option>
+    <option>Physiology</option>
+    <option>Biochemistry</option>
+    <option>Pharmacology</option>
+    <option>Pathology</option>
+    <option>Microbiology</option>
+    <option>Forensic Medicine</option>
+    <option>Community Medicine</option>
+    <option>General Medicine</option>
+    <option>General Surgery</option>
+    <option>Pediatrics</option>
+    <option>Obstetrics & Gynaecology</option>
+    <option>Orthopaedics</option>
+    <option>ENT</option>
+    <option>Ophthalmology</option>
+    <option>Psychiatry</option>
+    <option>Radiology</option>
+    <option>Anaesthesia</option>
+</select>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button class="btn" onclick="addFaculty()">Save Faculty</button>
+
+<br><br>
+
+<a href="admin-dashboard.html">
+    <button class="btn">Back</button>
+</a>
+
+</div>
+
+<script src="js/add-faculty.js"></script>
+
+</body>
+</html>

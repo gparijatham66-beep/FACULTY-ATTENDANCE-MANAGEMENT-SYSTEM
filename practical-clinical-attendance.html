@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>practical clinical Attendance & Performance Reports</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>practical clinical Attendance Management</h1>
+
+    <!-- Attendance Form Section -->
+    <div class="form-section">
+        <h2>Log New Class Attendance</h2>
+        <label for="facultyName">Faculty Member</label>
+        <select id="facultyName">
+            <option value="">Select Faculty</option>
+        </select>
+
+        <label for="attendanceDate">Date</label>
+        <input type="date" id="attendanceDate">
+
+        <label for="startTime">Start Time</label>
+        <input type="time" id="startTime">
+
+        <label for="endTime">End Time</label>
+        <input type="time" id="endTime">
+
+        <label for="department">Department</label>
+        <select id="department">
+            <option value="">Select Department</option>
+            <option>Anatomy</option>
+            <option>Physiology</option>
+            <option>Biochemistry</option>
+            <option>Pharmacology</option>
+            <option>Pathology</option>
+            <option>Microbiology</option>
+            <option>Forensic Medicine</option>
+            <option>Community Medicine</option>
+            <option>General Medicine</option>
+            <option>General Surgery</option>
+            <option>Pediatrics</option>
+            <option>Obstetrics & Gynaecology</option>
+            <option>Orthopaedics</option>
+            <option>ENT</option>
+            <option>Ophthalmology</option>
+            <option>Psychiatry</option>
+            <option>Radiology</option>
+            <option>Anaesthesia</option>
+        </select>
+
+        <label for="topic">Topic Covered</label>
+        <input type="text" id="topic" placeholder="e.g., Introduction to Thorax">
+
+        <label for="status">Attendance Status</label>
+        <select id="status">
+            <option value="">Select Status</option>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+
+        <button class="btn" onclick="savepracticalclinicalAttendance()">Submit Attendance</button>
+    </div>
+
+    <br><hr><br>
+
+    <!-- Report Filtering Tool controls -->
+    <h2>Filter Attendance Reports</h2>
+    <label for="filterType">Select Report Range</label>
+    <select id="filterType" onchange="toggleFilterInputs()">
+        <option value="all">Show All Records</option>
+        <option value="daily">Daily Report</option>
+        <option value="monthly">Monthly Report</option>
+        <option value="range">Particular Date Range (Start to End)</option>
+    </select>
+
+    <!-- Dynamic Filter Parameters inputs -->
+    <div id="dailyInputGroup" style="display:none; margin-top:10px;">
+        <label>Select Day:</label>
+        <input type="date" id="dailyDate" onchange="loadAttendanceTable()">
+    </div>
+
+    <div id="monthlyInputGroup" style="display:none; margin-top:10px;">
+        <label>Select Month:</label>
+        <input type="month" id="monthlyDate" onchange="loadAttendanceTable()">
+    </div>
+
+    <div id="rangeInputGroup" style="display:none; margin-top:10px;">
+        <label>Start Date:</label>
+        <input type="date" id="startDate" onchange="loadAttendanceTable()">
+        <label style="margin-top:10px;">End Date:</label>
+        <input type="date" id="endDate" onchange="loadAttendanceTable()">
+    </div>
+
+    <br><br>
+
+    <!-- Download Buttons Section -->
+    <div class="download-section">
+    <button class="btn" onclick="downloadTable()" style="background-color: #0056b3; color: white;">Download Visual Table</button>
+</div>
+    <br><br>
+
+    <!-- Total Points Table View Section -->
+    <h2>Faculty Total Classes & Points Summary</h2>
+    <div class="table-container">
+        <table id="summaryTable">
+            <thead>
+                <tr>
+                    <th>Faculty Name</th>
+                    <th>Total Classes (Present)</th>
+                    <th>Total Earned Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Summaries calculate dynamically -->
+            </tbody>
+        </table>
+    </div>
+
+    <br><br>
+
+    <!-- Detailed Class Attendance Report View Table Section -->
+    <h2>Detailed Attendance Log</h2>
+    <div class="table-container">
+        <table id="attendanceTable">
+            <thead>
+                <tr>
+                    <th>Faculty Name</th>
+                    <th>Date</th>
+                    <th>Time Slot</th>
+                    <th>Department</th>
+                    <th>Topic Covered</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Records load dynamically here -->
+            </tbody>
+        </table>
+    </div>
+
+    <br><br>
+    <a href="admin-dashboard.html">
+        <button class="btn">Back to Dashboard</button>
+    </a>
+</div>
+
+<script src="js/practical-clinical-attendance.js"></script>
+</body>
+</html>
